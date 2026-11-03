@@ -897,10 +897,10 @@ export const caseStudies: CaseStudy[] = [
     role: "Founder",
     timeline: "May 2026 — Present",
     techStack: [
-      "Swift",
-      "SwiftUI",
+      "Go",
+      "Electron / React",
       "Codex App Server",
-      "SQLite / GRDB",
+      "SQLite",
       "Cloudflare Durable Objects",
       "TypeScript",
       "React Native",
