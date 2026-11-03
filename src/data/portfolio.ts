@@ -769,7 +769,7 @@ export const evidenceRecords: EvidenceRecord[] = [
     status: ["built"],
     role: "Independent implementation",
     summary:
-      "A from-scratch PyTorch implementation used to understand sparse routing, grouped-query attention, RoPE, normalization, and KV caching at code level.",
+      "Reimplemented and refactored in PyTorch from an educational notebook to understand sparse routing, grouped-query attention, RoPE, normalization, and KV caching at code level.",
     contribution:
       "Reimplemented the architecture for first-principles learning, adapting educational material rather than claiming original Qwen research.",
     observableResult:
@@ -1304,7 +1304,7 @@ export const caseStudies: CaseStudy[] = [
         {
           name: "Shivansh Fulper",
           role: "Founder · AI systems & engineering",
-          body: "Leads agent architecture, infrastructure, and engineering. Previously built and operated 30+ production agents at Atlan; also worked on Indic language-model data, open-source GovTech, and a from-scratch Qwen3 MoE implementation.",
+          body: "Leads agent architecture, infrastructure, and engineering. Previously built and operated 30+ production agents at Atlan; also worked on Indic language-model data, open-source GovTech, and a Qwen3 MoE reimplementation.",
         },
         {
           name: "Suyash Pingale",
@@ -1799,7 +1799,7 @@ export const publicArtifacts: PublicArtifact[] = [
     theme: "models",
     date: "2025",
     summary:
-      "A from-scratch PyTorch implementation for understanding sparse routing, grouped-query attention, RoPE, normalization, and KV caching at code level.",
+      "Reimplemented and refactored in PyTorch from an educational notebook to understand sparse routing, grouped-query attention, RoPE, normalization, and KV caching at code level.",
     href: "https://github.com/Pin4sf/Qwen3-MoE-Self-Implementation",
     external: true,
     featured: true,
