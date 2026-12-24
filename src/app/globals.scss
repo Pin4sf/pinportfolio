@@ -411,6 +411,12 @@ body::after {
   animation: grain 0.4s steps(8) infinite;
 }
 
+/* The homepage has its own moving background, so the grain steps back. */
+body:has(#home)::after {
+  opacity: 0.02;
+  animation-duration: 1.6s;
+}
+
 @keyframes grain {
   0%,
   100% {

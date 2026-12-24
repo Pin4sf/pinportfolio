@@ -1,0 +1,61 @@
+---
+title: "The Cheaper Model Wouldn’t Stop Talking"
+date: "2026-12-24"
+category: "research"
+format: "research-note"
+publicationState: "public"
+description: "We moved part of our agent to a cheaper model. The bill fell, and it started interrupting people. What we measured, and what we can’t claim."
+featured: false
+evidenceStatus: "observed"
+---
+
+Waldo wakes itself up. A new email, a moved meeting, a night of sleep data or a timer it set earlier can each start a run. A run ends in one of four ways: Waldo says something, does something, puts it off, or stays quiet.
+
+Mostly it stays quiet. Between 17 and 22 December it ran on its own 980 times and said nothing in 807 of them. Those quiet runs were 64% of what we spent on models. When you look at a bill like that, the quiet is the first thing you want to make cheaper.
+
+## What we changed
+
+We had a rule for accounts that passed a monthly budget: Waldo's own runs move to a cheaper model, so it keeps working instead of stopping.
+
+On 21 December we hit our model provider's monthly limit, and every account moved to a second provider. Three accounts were past the budget, so their runs went to that provider's cheap model. Ten were not, so theirs went to its full model.
+
+The bill fell. The first full day cost about half of a normal day the week before.
+
+## What it did to the agent
+
+On 24 December we started measuring what happens after a message, not only what a run costs. The first thing it showed us was a fault.
+
+<RunDots />
+
+The full model sent a message on 16% of its runs, about what we saw before the switch. The cheap one sent a message on 60%. One account went from three to five messages a day to 32. The person answered three.
+
+So part of the saving wasn't a saving. Each run cost less, and more of them ended in an interruption.
+
+## Why I missed it
+
+I was watching cost per run and cost per day, and both looked better. Nothing on the page said how often Waldo had spoken.
+
+I had also come to think of quiet as something we had built. It's in the instructions. It's in the record of what Waldo has already told you today. It's in the fact that a run is allowed to end with nothing. But the model makes the choice. Change the model and you change the choice, even when every instruction stays the same.
+
+It isn't as simple as small models talking more. The cheap model we used before this one, from the first provider, spoke about as often as the full one.
+
+## What I can't claim
+
+- **The groups weren't random.** The three accounts were on the cheap model because they use Waldo the most, so more is going on in them.
+- **It's small.** Thirteen accounts, about two days, and several of the accounts are ours.
+- **The instructions were written for another model.** The cheap one might do better with its own.
+- **More messages isn't always worse.** What I know is that one person got 32 and answered three.
+
+I wouldn't rank models on this. I'd use it as a reason to measure.
+
+## A second mistake, found the same day
+
+While checking these numbers I found that our weekly review had been marking messages as ignored even when the person had replied in the chat. It was reading the wrong record. Anything Waldo learned from "no response" before that fix is suspect.
+
+Now we record only what we can see: the person answered, they opened the app, or there was no sign either way. Reading a message on WhatsApp leaves no trace for us, so "no sign" is the most that could have been ignored, not the number that was.
+
+## What I'd run next
+
+Take one week of real runs. Replay them through both models with the same facts. Compare only the choice: speak, act, wait or stay quiet. Then ask the person which of those messages they would have wanted. We haven't done this yet.
+
+Until then I have one rule. After any model change, look at how often the agent speaks before you look at what it costs.

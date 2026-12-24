@@ -3,7 +3,9 @@ import Header from "./components/layout/Header";
 import About from "./components/sections/About";
 import Contact from "./components/sections/Contact";
 import CuriosityThread from "./components/sections/CuriosityThread";
+import Direction from "./components/sections/Direction";
 import Hero from "./components/sections/Hero";
+import HowIWork from "./components/sections/HowIWork";
 import SelectedWork from "./components/sections/SelectedWork";
 import SkillsExperience from "./components/sections/SkillsExperience";
 import Timeline from "./components/sections/Timeline";
@@ -21,6 +23,8 @@ export default function Page() {
         <Hero />
         <SelectedWork />
         <CuriosityThread />
+        <Direction />
+        <HowIWork />
         <About />
         <Writing featuredPosts={featuredPosts} />
         <Timeline />

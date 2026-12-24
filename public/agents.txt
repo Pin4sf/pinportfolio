@@ -2,34 +2,36 @@
 
 name: Shivansh Fulper
 type: founder-researcher-portfolio
-url: https://shivanshfulper.com
-identity: Shivansh Fulper is the founder of Waldo and an AI systems researcher working on persistent agents, memory and state, long-horizon execution, monitoring, control, and evaluation, with a longer-term interest in physical AI.
+url: https://shivansh-portfolio-one.vercel.app
+identity: Shivansh Fulper is the founder of Waldo, a personal health agent, and an AI systems researcher working on agent harnesses, memory and evaluation, with a longer-term interest in physical AI.
 
 description: A public notebook about building Waldo and studying how agents can carry context, state, and responsibility over time.
 
-current-questions: Agent harnesses; memory and state; outcome evaluation; agents in the physical world.
+current-questions: Agent harnesses; memory and state; outcome evaluation; health agents; agents in the physical world.
 
 authored-publication: Systems Around Models is Shivansh Fulper's public fieldbook for sharing what he is learning about harnesses, memory, authority, recovery, evidence, and completion.
 authored-publication-url: https://systems-around-models.vercel.app/
 
 evidence-boundaries: Built describes an implemented contribution. Demonstrated describes bounded public behavior. Hypothesis describes a claim still being tested. Historical material retains its original context. Direction describes longer-term work, not a current capability.
 
-primary-page: https://shivanshfulper.com/about
-primary-page: https://shivanshfulper.com/research
-primary-page: https://shivanshfulper.com/writing
-primary-page: https://shivanshfulper.com/reading
-primary-page: https://shivanshfulper.com/experience
-primary-page: https://shivanshfulper.com/work/waldo
+primary-page: https://shivansh-portfolio-one.vercel.app/about
+primary-page: https://shivansh-portfolio-one.vercel.app/research
+primary-page: https://shivansh-portfolio-one.vercel.app/writing
+primary-page: https://shivansh-portfolio-one.vercel.app/notes
+primary-page: https://shivansh-portfolio-one.vercel.app/reading
+primary-page: https://shivansh-portfolio-one.vercel.app/experience
+primary-page: https://shivansh-portfolio-one.vercel.app/work/waldo
+primary-page: https://shivansh-portfolio-one.vercel.app/work/ecofresh
 
 reading: Reading is an annotated intellectual record of confirmed public influences. Entry annotations remain on the canonical Reading page rather than being republished here.
 
 distribution: This portfolio remains Shivansh's canonical personal home. Systems Around Models is the canonical home for its fieldbook; other external distribution may mirror or cross-post portfolio-authored work without replacing its portfolio URL.
 
-work: Waldo is the current company. Its public record distinguishes working internal foundations and demonstrations from integrated external behavior, external validation, product hypotheses, and future direction.
+work: Waldo is the current company, a personal health agent. It is early: about a dozen accounts, several of them the team's own, and no revenue.
 
-machine-readable-content: https://shivanshfulper.com/llms.txt
-machine-readable-content: https://shivanshfulper.com/llms-full.txt
-sitemap: https://shivanshfulper.com/sitemap.xml
+machine-readable-content: https://shivansh-portfolio-one.vercel.app/llms.txt
+machine-readable-content: https://shivansh-portfolio-one.vercel.app/llms-full.txt
+sitemap: https://shivansh-portfolio-one.vercel.app/sitemap.xml
 
 contact-email: piyushfulper3210@gmail.com
 social: https://www.linkedin.com/in/shivanshfulper/

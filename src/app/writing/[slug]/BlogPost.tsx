@@ -6,6 +6,7 @@ import Link from "next/link";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import EditorialPrimaryNav from "@/app/components/editorial/EditorialPrimaryNav";
 import EditorialFooter from "@/app/components/editorial/EditorialFooter";
+import RunDots from "@/app/components/figures/RunDots";
 import { formatCalendarDate } from "@/lib/dates";
 
 interface BlogPostProps {
@@ -52,7 +53,7 @@ export default function BlogPost({ post }: BlogPostProps) {
           </header>
 
           <div className={styles.content}>
-            <MDXRemote source={post.content} />
+            <MDXRemote source={post.content} components={{ RunDots }} />
           </div>
         </article>
 

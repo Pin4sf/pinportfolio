@@ -517,8 +517,9 @@ test("every dedicated route reuses the canonical primary navigation", () => {
   assert.match(caseStudy, /aria-label="Case studies"/);
 
   for (const [label, href] of [
-    ["Venture", "/work/waldo"],
+    ["Waldo", "/work/waldo"],
     ["Research + Writing", "/research"],
+    ["Notes", "/notes"],
     ["Experience", "/experience"],
     ["About", "/about"],
     ["Contact", "/#contact"],
@@ -734,7 +735,9 @@ test("sitemap and machine surfaces expose only canonical public routes", () => {
 
   const agents = read("public/agents.txt");
   assert.equal(
-    agents.split("primary-page: https://shivanshfulper.com/reading").length - 1,
+    agents.split(
+      "primary-page: https://shivansh-portfolio-one.vercel.app/reading",
+    ).length - 1,
     1,
     "agents.txt must expose Reading exactly once",
   );
@@ -745,7 +748,8 @@ test("sitemap and machine surfaces expose only canonical public routes", () => {
     llmsFull.indexOf("## Current questions"),
   );
   assert.equal(
-    llmsRouteMap.split("https://shivanshfulper.com/reading").length - 1,
+    llmsRouteMap.split("https://shivansh-portfolio-one.vercel.app/reading")
+      .length - 1,
     1,
     "llms-full.txt must expose Reading exactly once in its route map",
   );
@@ -761,7 +765,7 @@ test("sitemap and machine surfaces expose only canonical public routes", () => {
     );
     assert.doesNotMatch(
       source,
-      /EcoFresh|OneSync|Quantum \+ AI/,
+      /OneSync|Quantum \+ AI/,
       `${file} exposes excluded primary-surface material`,
     );
   }
@@ -801,8 +805,8 @@ test("machine surfaces keep Reading summaries public and distribution canonical"
   }
 
   const llmsFull = machineSources[1];
-  assert.match(llmsFull, /working internal foundations/i);
-  assert.match(llmsFull, /external validation/i);
+  assert.match(llmsFull, /no revenue/i);
+  assert.match(llmsFull, /does not claim it lengthens anyone's life/i);
 });
 
 test("editorial shell restores the predesign dark surfaces without theatre", () => {

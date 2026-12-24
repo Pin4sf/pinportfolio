@@ -13,7 +13,7 @@ export interface NavItem {
 }
 
 export interface HeroData {
-  eyebrow: "Founder + AI systems researcher";
+  eyebrow: string;
   name: string;
   tagline: string;
   subtitle: string;
@@ -326,6 +326,12 @@ export interface ReadingPageData {
   metadata: { description: string; openGraphDescription: string };
 }
 
+export interface RunSample {
+  label: string;
+  speakRate: number;
+  accounts: number;
+}
+
 export interface ResearchWaypoint {
   label: "Models" | "Agents" | "World";
   role: "capability" | "agency" | "consequence";
@@ -457,19 +463,20 @@ export interface SiteConfig {
 export const siteConfig: SiteConfig = {
   title: "Shivansh Fulper — Founder & AI Systems Researcher",
   description:
-    "Shivansh Fulper is the founder of Waldo and an AI systems researcher working on persistent agents, memory and state, long-horizon execution, monitoring, control, and evaluation, with a longer-term interest in physical AI.",
+    "Shivansh Fulper is the founder of Waldo, a personal health agent, and an AI systems researcher working on agent harnesses, memory and evaluation, with a longer-term interest in physical AI.",
   author: "Shivansh Fulper",
   keywords:
     "Shivansh Fulper, Founder, AI Systems Researcher, Waldo, Kennel, Atlan, Persistent Agents, Agent Harnesses, Agent Memory, Long-Horizon Agents, Agent Evaluation, Physical AI, Project EKA, IIITDM Jabalpur",
-  url: "https://shivanshfulper.com",
+  url: "https://shivansh-portfolio-one.vercel.app",
   ogImage: "/images/og-image.png",
 };
 
 // ==================== NAVIGATION ====================
 
 export const navItems: NavItem[] = [
-  { label: "Venture", href: "/work/waldo" },
+  { label: "Waldo", href: "/work/waldo" },
   { label: "Research + Writing", href: "/research" },
+  { label: "Notes", href: "/notes" },
   { label: "Experience", href: "/experience" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/#contact" },
@@ -481,8 +488,7 @@ export const heroData: HeroData = {
   eyebrow: "Founder + AI systems researcher",
   name: "Shivansh Fulper",
   tagline: "I’m building the agent that stays on your side.",
-  subtitle:
-    "Waldo + Kennel · AI systems researcher · B.Tech, IIITDM Jabalpur ’26",
+  subtitle: "Waldo · AI systems researcher · B.Tech, IIITDM Jabalpur ’26",
   socials: [
     {
       name: "LinkedIn",
@@ -510,9 +516,8 @@ export const heroData: HeroData = {
 export const nowSectionData = {
   eyebrow: "Now",
   title: "Waldo",
-  status:
-    "Working internal foundations; external product and market validation remain open.",
-  imageAlt: "Waldo product system",
+  status: "Early. About a dozen accounts, several of them ours.",
+  imageAlt: "The Waldo dog on an orange background",
   links: {
     caseStudy: { label: "Explore Waldo" },
     product: { label: "Visit Waldo", href: "https://www.heywaldo.in/" },
@@ -560,6 +565,150 @@ export const researchDirectionData = {
     },
   ] satisfies ResearchWaypoint[],
   cta: { label: "Explore the research", href: "/research" },
+} as const;
+// ==================== DIRECTION ====================
+
+export const directionData = {
+  eyebrow: "What I believe",
+  title: "Optimize the human, not the metrics.",
+  body: [
+    "AI is making it cheap to start almost anything. A person’s attention, energy and time haven’t grown with it. I want what AI can do to show up as a better week: more real work done, and time left for your people and the things you love.",
+    "I think AI becomes truly personal when it understands more than your files. It needs to know your body and how you think, so it can act for you and stay on your side. It should tell you plainly what it sees, and the choice should stay yours.",
+  ],
+  horizons: [
+    {
+      label: "Now",
+      title: "A health agent",
+      body: "Health isn’t the goal. It’s what your other goals stand on. Waldo reads your body next to your calendar and mail, and helps fit the week to what you have.",
+    },
+    {
+      label: "Next",
+      title: "Brain health",
+      body: "How sleep, stress and long days change the way you think. After that, what brain-computer interfaces could add.",
+    },
+    {
+      label: "Further out",
+      title: "The physical world",
+      body: "Agents that work on machines, materials and bodies, where mistakes don’t stay on a screen. Smart manufacturing and Industry 4.0 are where I come from.",
+    },
+  ],
+  cta: { label: "See what Waldo does today", href: "/work/waldo" },
+} as const;
+
+// ==================== HOW I WORK ====================
+
+export const howIWorkData = {
+  eyebrow: "How I work",
+  title: "Problem first.",
+  shift: {
+    before: "In November, a proof of the Riemann hypothesis built with AI was",
+    source: {
+      label: "checked by machine",
+      href: "https://arxiv.org/abs/2612.00887",
+    },
+    after:
+      ". When AI can do that, knowing the answer stops being the rare part. What matters is finding a problem worth solving, being able to say why, and building something people want.",
+  },
+  body: "The rest is vision and values: what future you want for people, and what you won’t trade to get there. We can take on much bigger problems now. I want that power to reach everyone equally, through AI that people and countries can run as their own.",
+  steps: [
+    {
+      title: "Start with the problem",
+      body: "Who has it, what it costs them, and why it’s worth solving. If I can’t say that in a few plain sentences, I’m not ready to build.",
+    },
+    {
+      title: "Go to first principles",
+      body: "What has to be true here, and what do we do only because everyone else does? I keep the first and question the second.",
+    },
+    {
+      title: "Build it with AI",
+      body: "AI is part of every step, from research to code to testing. I choose the direction, check what comes back, and answer for the result.",
+    },
+  ],
+  cta: { label: "What I’m learning along the way", href: "/notes" },
+} as const;
+
+// ==================== NOTES ====================
+
+export const notesPageData = {
+  eyebrow: "Notes",
+  title: "What I’m learning.",
+  introduction:
+    "Working notes from building Waldo, reading about health, and running AI agents every day.",
+  metadata: {
+    description:
+      "Shivansh Fulper's working notes on building Waldo, the science of health, and AI agent systems.",
+    openGraphDescription:
+      "Working notes on building Waldo, the science of health, and AI agent systems.",
+  },
+  threadLabel: "Jump to a set of notes",
+  learningsLabel: "Short ones",
+  groups: [
+    {
+      slug: "waldo",
+      title: "Building Waldo",
+      introduction: "Why it exists, and what running it has taught us so far.",
+      postSlugs: [
+        "the-most-work-you-can-repeat",
+        "hiding-things-from-the-model",
+        "the-cheaper-model-wouldnt-stop-talking",
+      ],
+      learnings: [
+        {
+          title: "Watch the cost of a useful message, not the daily bill.",
+          body: "One update more than doubled what a run cost. Moving other runs to a cheaper model kept the total flat and hid it.",
+        },
+        {
+          title: "No reply doesn’t mean no interest.",
+          body: "Our weekly review marked messages as ignored when the person had answered in the chat. Now we record what we can see: answered, opened the app, or no sign either way.",
+        },
+        {
+          title: "Trends before single readings.",
+          body: "One short night is noise. Several in a row are a pattern, and that’s when it’s worth speaking.",
+        },
+      ],
+    },
+    {
+      slug: "health",
+      title: "Health",
+      introduction:
+        "I didn’t study medicine. This is what I’m reading so that Waldo is built on evidence, with the weak claims marked as weak.",
+      postSlugs: ["health-handbook"],
+      learnings: [],
+    },
+    {
+      slug: "ai-systems",
+      title: "AI systems",
+      introduction:
+        "What goes around a model to make it an agent. The long version is my fieldbook, Systems Around Models.",
+      postSlugs: [
+        "agent-done-outcome-truth",
+        "memory-is-not-storage",
+        "harness-is-part-of-the-agent",
+      ],
+      publicationSlug: systemsAroundModelsSlug,
+      learnings: [],
+    },
+  ],
+} as const;
+
+// ==================== RUN FIGURE ====================
+
+export const quietRunsData = {
+  eyebrow: "What I measured last",
+  title: "The cheaper model wouldn’t stop talking.",
+  introduction:
+    "Waldo wakes itself up and then decides whether to say anything. In December we moved some accounts to a cheaper model. The bill fell, and the agent started interrupting people. One person got 32 messages in a day and answered three.",
+  samples: [
+    { label: "Full model", speakRate: 16, accounts: 10 },
+    { label: "Cheaper model", speakRate: 60, accounts: 3 },
+  ] satisfies RunSample[],
+  legend: "Each square is one run out of 100. Lit means it sent a message.",
+  caveat:
+    "22 to 24 December 2026. The groups weren’t random: the three accounts use Waldo the most.",
+  cta: {
+    label: "Read what we can and can’t claim",
+    href: "/writing/the-cheaper-model-wouldnt-stop-talking",
+  },
 } as const;
 
 export const homepageData = {
@@ -612,11 +761,11 @@ export const homepageData = {
 // ==================== ABOUT ====================
 
 export const aboutData: AboutData = {
-  bio: `I’m building Waldo and Kennel: a user-owned personal agent and its first home on the Mac. I care about what happens after an agent says “done” — whether the outcome is real, what still needs human judgment, and how one agent can remain on the person’s side across models, tools, work, and life.
+  bio: `I’m building Waldo, a health agent that stays on your side. I care about what happens after an agent says “done”: whether the outcome is real, what still needs a person’s judgment, and whether one agent can stay on that person’s side across models, tools, work and life.
 
 At Atlan, I helped build and operate more than 30 production agent instances through AtlanClaw. That work made one gap impossible to ignore: an agent finishing a task and the task actually being done are two different things. It shaped how I think about continuity, permission, evidence, and personal agency.
 
-I started coding at 12 to build a Pokédex, then spent years jailbreaking phones and tracing systems past their intended limits. At IIITDM Jabalpur, I grew HackByte from an internal college event to 5,154 registrations as a lead organiser across three years. Project EKA, Code for GovTech, and rebuilding Qwen3 MoE took that instinct into models and real-world systems. MIRAI-Setu took me across Japan in 2025 and deepened my interest in craft, manufacturing, infrastructure, and long time horizons.`,
+I started coding at 12 to build a Pokédex, then spent years jailbreaking phones and tracing systems past their intended limits. At IIITDM Jabalpur, I grew HackByte from an internal college event to 5,154 registrations as a lead organiser across three years. Project EKA, Code for GovTech, and reimplementing Qwen3 MoE took that instinct into models and real-world systems. MIRAI-Setu took me across Japan in 2025 and deepened my interest in craft, manufacturing, infrastructure, and long time horizons.`,
   photo: "/Shivansh.jpg",
   facts: [
     { label: "Location", value: "Nagpur, India" },
@@ -626,15 +775,15 @@ I started coding at 12 to build a Pokédex, then spent years jailbreaking phones
     },
     {
       label: "Focus",
-      value: "Personal Agents · Orchestration · Infrastructure",
+      value: "Health agents · Agent systems · Infrastructure",
     },
     {
       label: "Currently",
-      value: "Building Waldo + Kennel full-time",
+      value: "Building Waldo full-time",
     },
   ],
   interestsLabel: "Current interests",
-  interests: ["Agent systems", "Physical AI", "Industry 4.0"],
+  interests: ["Agent systems", "Health agents", "Physical AI", "Industry 4.0"],
 };
 
 // ==================== TRAJECTORY ====================
@@ -891,19 +1040,18 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "waldo",
     name: "Waldo",
-    tagline: "A user-owned agent that stays on your side.",
+    tagline: "A health agent that stays on your side.",
     heroImage: "/images/projects/waldo/waldo-ecosystem.webp",
     homepageImage: "/images/projects/waldo/frame.png",
     role: "Founder",
     timeline: "May 2026 — Present",
     techStack: [
+      "TypeScript",
+      "Cloudflare Durable Objects",
+      "Supabase",
+      "React Native",
       "Go",
       "Electron / React",
-      "Codex App Server",
-      "SQLite",
-      "Cloudflare Durable Objects",
-      "TypeScript",
-      "React Native",
     ],
     liveUrl: "https://www.heywaldo.in/",
     category: "venture",
@@ -913,15 +1061,13 @@ export const caseStudies: CaseStudy[] = [
     approach:
       "Start with the human constraint system, not a fixed interface. Responsibility continuity is our current connective hypothesis: one user-owned relationship should preserve intent, source material, corrections, authority, and what remains across changing agents and surfaces—while compressing routine management rather than creating another agent-management job.",
     solution:
-      "Kennel on macOS, Waldo on iOS, and a durable agent harness are working internal foundations for testing continuity, governance, and low-friction presence—not the permanent definition of the company. A surface earns its place only if it reduces reconstruction, review, unsafe action, forgotten follow-through, or attention per accepted outcome without silently expanding authority.",
+      "Waldo starts with health and runs in an app, on WhatsApp and in iMessage, with one memory across all of them. Kennel, our open-source Mac app for coding agents, tests the same ideas where agent work is already overwhelming. A surface earns its place only if it reduces reconstruction, review, unsafe action, forgotten follow-through, or attention per accepted outcome without silently expanding authority.",
     solutionImages: [
-      "/images/projects/waldo/hero.png",
       "/images/projects/waldo/app-screens.png",
-      "/images/projects/waldo/iphone-1.png",
       "/images/projects/waldo/iphone-2.png",
     ],
     impact:
-      "The current record is foundation-level. Kennel has recorded live Codex acceptance for multi-session discovery, populated conversation history, real-time state, same-task continuation, first-message handling, and archive cleanup. External product and market validation remain open. The research test is whether Waldo lowers sessions or raw artifacts opened per accepted outcome and interruptions per accepted outcome.",
+      "Early. About a dozen accounts use it, several of them ours, and it has no revenue.",
     reflection:
       "Waldo's center of gravity is epistemic: helping a person know what is true, what changed, what remains, and what machine work actually bought. Orchestration, memory, and interface are means. If Waldo merely adds another surface to manage, it becomes the third loop rather than the break.",
     pullQuote:
@@ -931,13 +1077,13 @@ export const caseStudies: CaseStudy[] = [
         src: "/images/projects/waldo/logo.svg",
         alt: "Waldo",
       },
-      heroEyebrow: "Waldo · The revised thesis",
+      heroEyebrow: "Waldo · The thesis",
       heroStatement:
         "Agent capability is becoming abundant. Human attention, context, and responsibility are not.",
       heroQuote:
         "Machine execution can scale. Consequences do not automatically transfer with it.",
       heroBody:
-        "As people use more agents, they inherit coordination debt across sessions, decisions, tools, and unfinished work. As execution gets cheaper, the useful unit shifts from tokens consumed or runs completed to outcomes actually achieved and accepted.",
+        "Waldo is a personal agent that starts with your health, because everything else you want to do stands on it. It reads your body next to your calendar and mail, helps fit the week to what you have, and stays with you across the tools and agents you use.",
       heroImageAlt:
         "Waldo product system map connecting a person with agents, accounts, and work tools",
       heroImageCaption:
@@ -1035,40 +1181,40 @@ export const caseStudies: CaseStudy[] = [
         {
           id: "kennel",
           eyebrow: "04 · Current system",
-          title: "Kennel is the first home. Waldo is the relationship.",
+          title: "Waldo starts with health. Kennel keeps agent work honest.",
           status: "built",
           body: [
-            "Kennel, a durable harness, and Waldo mobile are working internal foundations. Their integration, external product behavior, and market validation remain open work.",
-            "Kennel has the strongest internal acceptance record: attributable Codex sessions, conversation history, live processing state, same-task continuation, first-message handling, and archive cleanup.",
-            "We start with Kennel on the Mac, where the problem is already acute for people running multiple coding agents. Kennel absorbs session-level coordination and brings back what changed, what is supported by evidence, what needs judgment, and what remains open.",
-            "Waldo is the layer above it: one private, user-owned personal agent designed to carry intent, context, permissions, memory, commitments, and responsibility across agents, tools, work, and life. Models and interfaces can change; Waldo remains on your side.",
+            "Waldo reads the health data, calendar, and mail you connect, keeps a memory you can correct, and decides for itself when to act, ask, or stay quiet. You can reach it in the app, on WhatsApp, or in iMessage, and it is the same Waldo in each.",
+            "Kennel is our open-source Mac app, in beta, for people running several coding agents. It agrees on what done means before the work starts, and brings back what changed, what the evidence supports, what needs judgment, and what remains open.",
+            "Both are early. About a dozen accounts use Waldo, several of them ours, and it has no revenue. It does not diagnose or give doses.",
+            "Waldo is the layer that stays: one private, user-owned personal agent designed to carry intent, context, permissions, memory, commitments, and responsibility across agents, tools, work, and life. Models and interfaces can change; Waldo remains on your side.",
           ],
           cards: [
             {
-              label: "Current product",
-              title: "Three working foundations",
-              body: "Kennel, Waldo mobile, and the harness demonstrate separate parts of the relationship internally.",
+              label: "Now",
+              title: "Waldo, a health agent",
+              body: "Fits the week to what your body has, and reaches you where you already talk.",
             },
             {
-              label: "Target product",
+              label: "Alongside",
+              title: "Kennel on the Mac",
+              body: "Open source. Shows what your coding agents did, and what backs it up.",
+            },
+            {
+              label: "Where it goes",
               title: "One Waldo across work and life",
               body: "The same user-owned relationship should carry responsibilities across models, tools, services, devices, and contexts.",
-            },
-            {
-              label: "First wedge",
-              title: "Kennel on the Mac",
-              body: "Start where AI-output overload, review, judgment, and follow-through are already visible and painful.",
             },
           ],
           media: {
             src: "/images/projects/waldo/kennel-overview.png",
             alt: "Kennel on macOS showing attributable agent instances and their current state",
             caption:
-              "Kennel today: a native Mac home for seeing agent work, opening the underlying session, and keeping the person in control.",
+              "An early Kennel: a Mac home for seeing agent work, opening the underlying session, and keeping the person in control.",
           },
           link: {
-            label: "Read the technical brief for the underlying system design",
-            href: "https://waldo-technical-brief.pages.dev/",
+            label: "Kennel on GitHub",
+            href: "https://github.com/waldoco/Waldo-Kennel",
           },
         },
         {
@@ -1202,9 +1348,9 @@ export const caseStudies: CaseStudy[] = [
           id: "three-pressures",
           eyebrow: "09 · The strategic map",
           title:
-            "Judgment now. Sustainable agency throughout. Physical authority later.",
+            "Human capacity first. Judgment throughout. Physical authority later.",
           body: [
-            "I see three connected pressures, but I do not treat them as three equal markets. AI-output overload is the customer problem we can attack now through Kennel. Burnout and finite human capacity are the constitution for how Waldo should behave. Physical AI is the expansion horizon where the same questions of permission, interruption, and recovery become more consequential.",
+            "I see three connected pressures, but I do not treat them as three equal markets. Burnout and finite human capacity are where Waldo starts: the week keeps asking for more than the body has. AI-output overload is the same problem at work, and Kennel is our first answer to it. Physical AI is the expansion horizon where the same questions of permission, interruption, and recovery become more consequential.",
             "The confidence is different too: the overload and burnout problems are already visible; the physical-world tailwind is strong, but Waldo has not yet validated a hardware product or customer wedge there. The wider curve is consumer: capable intelligence is becoming cheap enough to move agents from specialist tools into everyday products.",
             "Notion’s 2026 workplace survey offers a useful directional signal: 88% of respondents placed themselves or their organizations in its thought-partner or assistant stages, while 71% of AI Users said they would use AI more if they trusted it not to make mistakes on important work. Among more advanced users, automation and cross-tool routing rose—but so did tool sprawl, difficulty seeing real impact, and inconsistent model performance. For surveyed decision-makers, the largest implementation gaps between early and advanced groups were integration, governance, and defined measurement. That is the opportunity Waldo is building toward: not more access to AI, but a person-owned layer that makes distributed AI work coherent, governable, and easier to inspect.",
           ],
@@ -1220,16 +1366,16 @@ export const caseStudies: CaseStudy[] = [
             },
             rows: [
               {
-                pressure: "AI-output overload",
-                strategicRole: "Immediate customer problem",
-                fit: "Kennel’s current wedge",
-                confidence: "High",
+                pressure: "Burnout economy",
+                strategicRole: "Where Waldo starts",
+                fit: "Health, and a week that fits it",
+                confidence: "High problem · early product",
               },
               {
-                pressure: "Burnout economy",
-                strategicRole: "Product constitution",
-                fit: "How Waldo should behave",
-                confidence: "High problem · medium market",
+                pressure: "AI-output overload",
+                strategicRole: "The same problem at work",
+                fit: "Kennel, open source and in beta",
+                confidence: "High",
               },
               {
                 pressure: "Physical world",
@@ -1268,7 +1414,7 @@ export const caseStudies: CaseStudy[] = [
           body: [
             "I keep returning to bodies for AI: physical forms people would actually welcome into daily life—a desk object, wearable, home device, vehicle, or small robot. The same Waldo should inhabit each of them, carrying one identity and permission system instead of making every object another disconnected assistant.",
             "The physical-AI tailwind is strong, but this is not a current Waldo hardware program and we have low current customer validation for it. Software comes first because identity, correction, permission, interruption, revocation, and recovery must work before a personal agent is trusted with sensors, movement, or physical authority.",
-            "Health and body context is optional and permissioned: a person may choose to share it, but it is neither Waldo’s product category nor a prerequisite. The form may change. The person it works for should not.",
+            "Health is where we begin, and brain health comes next: how sleep, stress, and long days change the way a person thinks. All of it stays permissioned. A person chooses what to share, can correct it, and can take it back. The form may change. The person it works for should not.",
           ],
           cards: [
             {
@@ -1324,6 +1470,24 @@ export const caseStudies: CaseStudy[] = [
       artifacts: [
         {
           kind: "link",
+          eyebrow: "Note · December 2026",
+          title: "The cheaper model wouldn’t stop talking",
+          description:
+            "What a model change did to how often Waldo speaks, and the limits of what we measured.",
+          href: "/writing/the-cheaper-model-wouldnt-stop-talking",
+          cta: "Read the note",
+        },
+        {
+          kind: "link",
+          eyebrow: "Note · November 2026",
+          title: "Hiding things from the model didn’t make it safe",
+          description:
+            "Why we moved the limits from what Waldo sees to what it does.",
+          href: "/writing/hiding-things-from-the-model",
+          cta: "Read the note",
+        },
+        {
+          kind: "link",
           eyebrow: "Research · Outcome truth",
           title: "When an agent says done, what is actually true?",
           description:
@@ -1362,8 +1526,7 @@ export const caseStudies: CaseStudy[] = [
           kind: "video",
           eyebrow: "Product video · Earlier chapter",
           title: "An earlier Waldo mobile chapter",
-          description:
-            "An earlier mobile product chapter preserved as product history. Kennel and user-owned continuity are the current wedge.",
+          description: "An earlier mobile chapter, kept as product history.",
           href: "https://waldo-technical-brief.pages.dev/product-video.mp4",
           cta: "Open product video",
         },
@@ -1372,7 +1535,7 @@ export const caseStudies: CaseStudy[] = [
           eyebrow: "Technical & vision brief",
           title: "How Waldo works",
           description:
-            "The system model, current foundations, permission boundaries, architecture, and longer physical-AI direction.",
+            "The August 2026 brief: system model, permission boundaries, architecture, and longer physical-AI direction.",
           href: "https://waldo-technical-brief.pages.dev/",
           cta: "Read the technical brief",
         },
@@ -1380,8 +1543,7 @@ export const caseStudies: CaseStudy[] = [
           kind: "link",
           eyebrow: "Product site",
           title: "Meet Waldo",
-          description:
-            "The public product story and the earlier interaction system that led to today’s Kennel-first direction.",
+          description: "The public product site.",
           href: "https://www.heywaldo.in/",
           cta: "Visit heywaldo.in",
         },
@@ -1427,8 +1589,8 @@ export const caseStudies: CaseStudy[] = [
           title: "Fifty personal agents later, coordination became the problem",
           description:
             "YC gave individual employees personal agents, then built QM when managing the fleet became difficult. QM is the organizational answer. Waldo asks the personal question: as agents multiply across work and life, what keeps your context, permissions, judgment, and accepted outcomes coherent—and on your side?",
-          href: "https://qm.ycombinator.com/",
-          cta: "Read YC’s QM notes",
+          href: "https://www.youtube.com/watch?v=2e0fJekCBxk",
+          cta: "Watch how YC built QM",
         },
         {
           kind: "link",
@@ -1475,33 +1637,172 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "ecofresh",
-    name: "EcoFresh Greensync",
-    tagline: "Waste-to-value infrastructure. No segregation required.",
-    heroImage: "/images/projects/ecofresh.png",
-    role: "Co-Founder",
+    name: "EcoFresh",
+    tagline: "Food waste in, bioplastic out.",
+    heroImage: "/images/projects/ecofresh/site-unit-concept.webp",
+    homepageImage: "/images/projects/ecofresh/frame.png",
+    role: "Co-founder & CTO",
     timeline: "Nov 2025 — Present",
     techStack: [
-      "AI/ML",
-      "Polymer Modeling",
-      "Bio-processing",
-      "Catalytic Systems",
+      "Control systems",
+      "Sensing",
+      "Bioplastics (PHA)",
+      "Smart manufacturing",
     ],
     liveUrl: "https://www.ecofreshgreensync.com/",
     category: "venture",
     featured: true,
     challenge:
-      "India's municipal waste system assumes perfect segregation. It never happens. Mixed waste ends up in landfills, and existing solutions — composters, recycling gadgets, dashboard companies — all break down when they encounter the messy reality of unsorted waste at scale. The fundamental problem isn't motivation. It's infrastructure that can't handle the input it actually receives.",
+      "India pays to get rid of its food waste, while almost all plastic is still made from fossil fuels.",
     approach:
-      "We designed modular Eco-Converter units that accept mixed municipal solid waste as-is and process it through staged biological and catalytic pathways. No dependency on perfect segregation, no reliance on continuous skilled manpower, no silent failure modes. The first high-value output pathway is PHA-class biodegradable polymers, with secondary streams like bio-fertilizer and eco-composites.",
+      "Handle the messy part where the waste is made, and the careful part at a shared hub nearby.",
     solution:
-      "EcoFresh Greensync is a decentralized waste-to-value infrastructure company. Eco-Converters deploy at the point of waste generation — institutions, municipal zones, campuses, hospitals — and convert mixed waste into standardized, recoverable outputs. AI modeling is used to explore biodegradable material design and bridge computational discovery with real-world processing constraints.",
-    solutionImages: ["/images/projects/ecofresh.png"],
+      "A sealed unit at each hotel or campus prepares the waste. A hub serving a cluster of sites is designed to turn it into PHA, a biodegradable plastic.",
+    solutionImages: [],
     impact:
-      "Registered as EcoFresh Greensync LLP. MSME (Udyam) registered as Micro Enterprise. Incubated at IIITDM Jabalpur under the Institution's Innovation Council (Ministry of Education). 16th among 2,500+ teams at Hult Prize, IIT Bombay. National recognition from Ministry of Education. 3 IP discoveries with patent filing procedures documented for Indian Patent Office and international PCT routes.",
+      "PHA made in the lab, a patent application published, and the full system designed and costed. Pre-revenue, with the first cluster still ahead.",
     reflection:
-      "Deep-tech without a clear go-to-market path becomes a science project. Distribution beats brilliance. Vision must be matched with execution speed. That lesson directly shapes how I approach everything I build — earn trust before building scale.",
-    pullQuote:
-      "We ran 47 polymer simulations before finding a PHA pathway that worked with unsorted municipal waste — the kind of iteration that separates research from real infrastructure.",
+      "Software lets you forget that the world is messy. Food waste doesn’t.",
+    narrative: {
+      heroEyebrow: "EcoFresh · Climate infrastructure",
+      heroStatement:
+        "India pays to throw food waste away. Then it makes plastic from oil. EcoFresh wants to join the two.",
+      heroBody:
+        "We’re building a way to turn food waste from hotels and campuses into biodegradable plastic. A small sealed unit prepares the waste where it’s made. A shared hub nearby is designed to turn it into PHA, a plastic that microbes grow and can also break down.",
+      heroImageAlt:
+        "Concept render of a green EcoFresh unit outside a hotel entrance",
+      heroImageCaption: "Concept render of a site unit. None is installed yet.",
+      sections: [
+        {
+          id: "problem",
+          eyebrow: "01 · The problem",
+          title: "The waste is here. The material is needed. They never meet.",
+          body: [
+            "Food waste starts to rot within hours, so moving it across a city is expensive and unpleasant. Hotels pay to have it taken away and get nothing back.",
+            "On the other side, PHA is one of the few plastics that can break down in soil and in the sea. It costs too much, and the feed the microbes eat can be more than half of that cost.",
+            "One side pays to lose carbon. The other pays to buy it.",
+          ],
+        },
+        {
+          id: "system",
+          eyebrow: "02 · What we’re building",
+          title: "Messy at the source. Careful at the hub.",
+          body: [
+            "Doing everything in one big plant means trucking wet waste around. Doing everything on site means running a fermentation plant at every hotel. So we split it.",
+          ],
+          cards: [
+            {
+              label: "At each site",
+              title: "A sealed unit",
+              body: "It separates the waste into a sugar liquor and fat, on the spot, before anything rots.",
+            },
+            {
+              label: "Between",
+              title: "A planned pickup",
+              body: "The tanks report when they’re nearly full, and one route collects from every site.",
+            },
+            {
+              label: "At the hub",
+              title: "One shared plant",
+              body: "Designed to ferment both streams into PHA powder for companies that make packaging. One hub serves five sites.",
+            },
+          ],
+        },
+        {
+          id: "my-part",
+          eyebrow: "03 · My part",
+          title: "A machine that can take a different meal every day.",
+          body: [
+            "I’m co-founder and CTO, and I’m building EcoSync, the control layer. A breakfast buffet and a wedding dinner don’t leave the same waste. The unit has to sense what came in, adjust the feed, and predict how much carbon will reach each stage.",
+            "It’s the same question I work on with agents: what should a system do when the world doesn’t match the plan? Here the mistake is physical, and you can’t answer it with a better message.",
+          ],
+          link: {
+            label: "How I think about agents in the world",
+            href: "https://shivansh-portfolio-one.vercel.app/research#world",
+          },
+        },
+        {
+          id: "stage",
+          eyebrow: "04 · Where it stands",
+          title: "It works in the lab. It isn’t in a hotel yet.",
+          body: [
+            "We’re early and pre-revenue. This is what’s done and what isn’t.",
+          ],
+          cards: [
+            {
+              label: "Done",
+              title: "PHA made in the lab",
+              body: "Confirmed by infrared testing at Tezpur University.",
+            },
+            {
+              label: "Done",
+              title: "Patent application published",
+              body: "IN 202621016608 A1, April 2026. I’m one of four inventors. It’s an application, not a granted patent.",
+            },
+            {
+              label: "Done",
+              title: "System designed and costed",
+              body: "The site unit and the hub.",
+            },
+            {
+              label: "Next",
+              title: "Real hotel waste",
+              body: "Lab tests on real waste, then samples for manufacturers, then a first cluster of five sites and one hub.",
+            },
+          ],
+        },
+      ],
+      teamEyebrow: "05 · Who I’m building with",
+      teamTitle: "Four of us, all from IIITDM Jabalpur.",
+      teamIntro:
+        "In November 2026 the team came second globally at Together 7.0, at the Schulich School of Business in Toronto.",
+      team: [
+        {
+          name: "Ark Patil",
+          role: "Founder & CEO",
+          body: "Mechanical engineer. Leads the company and the design of the unit and the hub.",
+        },
+        {
+          name: "Ansh Bathija",
+          role: "Co-founder & COO",
+          body: "Industrial designer. Leads systems engineering, operations and execution.",
+        },
+        {
+          name: "Mayur Kumar",
+          role: "Co-founder & CPO",
+          body: "Industrial designer and inventor. Leads product.",
+        },
+        {
+          name: "Shivansh Fulper",
+          role: "Co-founder & CTO",
+          body: "Builds EcoSync, the control layer that adapts to waste that changes every day.",
+        },
+      ],
+      artifactsEyebrow: "06 · See more",
+      artifactsTitle: "The science, the system and the team.",
+      artifactsIntro:
+        "The EcoFresh site explains the process in more depth and lists its sources.",
+      artifacts: [
+        {
+          kind: "link",
+          eyebrow: "Company site",
+          title: "EcoFresh",
+          description:
+            "The problem, the science of PHA, how a cluster works, and how far we’ve got.",
+          href: "https://www.ecofreshgreensync.com/",
+          cta: "Visit the site",
+        },
+        {
+          kind: "link",
+          eyebrow: "Team page",
+          title: "My page at EcoFresh",
+          description: "My work there, next to the rest of what I do.",
+          href: "https://www.ecofreshgreensync.com/shivansh-fulper",
+          cta: "Open the page",
+        },
+      ],
+      closing: "Turning what India throws away into what it builds with.",
+    },
     order: 2,
   },
 ];
@@ -1582,14 +1883,34 @@ export const timelineData: TimelineEntry[] = [
     title: "Founder",
     organization: "Waldo",
     description:
-      "Building a user-owned personal agent and its first Mac home, while keeping product claims separate from the deeper research questions the work exposes.",
+      "Building a personal health agent that reads your health data next to your calendar and mail, and decides for itself when to act, ask or stay quiet. I lead the agent, the backend and the infrastructure.",
     type: "startup",
-    tags: ["Persistent Agents", "Memory", "Control", "Evaluation"],
+    tags: ["Health", "Proactive agents", "Memory", "Evaluation"],
     dateRange: "May 2026 — Present",
     evidence:
-      "Kennel, a durable harness, and Waldo mobile are working internal foundations; Kennel has bounded live Codex acceptance.",
-    nextQuestion:
-      "Can one personal relationship preserve intent and evidence across agents while reducing what the person must carry?",
+      "Running with about a dozen accounts, several of them ours. No revenue yet. Kennel, our Mac app for coding agents, is open source and in beta.",
+    nextQuestion: "How do you tell whether an agent was right to say nothing?",
+  },
+  {
+    slug: "ecofresh",
+    year: "2025",
+    title: "Co-founder & CTO",
+    organization: "EcoFresh",
+    description:
+      "Turning food waste from hotels and campuses into biodegradable plastic. I’m building EcoSync, the control layer that lets one unit work with waste that changes every day.",
+    type: "startup",
+    tags: ["Control systems", "Bioplastics", "Smart Manufacturing"],
+    dateRange: "Nov 2025 — Present",
+    evidence:
+      "PHA made in the lab and confirmed at Tezpur University. Patent application published in April 2026, with four inventors. Pre-revenue; the first cluster is still ahead.",
+    nextQuestion: "Can one machine run on waste that changes every day?",
+    links: [
+      {
+        label: "Visit EcoFresh",
+        url: "https://www.ecofreshgreensync.com/",
+        external: true,
+      },
+    ],
   },
   {
     slug: "atlan",
@@ -1655,6 +1976,16 @@ export const timelineData: TimelineEntry[] = [
     ],
   },
   {
+    slug: "ionio",
+    year: "2025",
+    title: "Developer Advocate Intern",
+    organization: "Ionio AI",
+    description: "Developer advocacy at an AI company.",
+    type: "work",
+    tags: ["Developer advocacy"],
+    dateRange: "Feb — May 2025",
+  },
+  {
     slug: "openfn-c4gt",
     year: "2024",
     title: "AI Engineer Intern",
@@ -1665,7 +1996,14 @@ export const timelineData: TimelineEntry[] = [
     tags: ["NLP", "Open Source", "GovTech"],
     dateRange: "Jun — Sep 2024",
     evidence:
-      "Built an NLP-to-workflow contribution through the national Code for GovTech open-source program.",
+      "Added a service that generates a workflow project. It was merged into OpenFn’s AI repository in September 2024.",
+    links: [
+      {
+        label: "The merged pull request",
+        url: "https://github.com/OpenFn/apollo/pull/83",
+        external: true,
+      },
+    ],
     nextQuestion:
       "How do language models become dependable components inside systems with explicit schemas and consequences?",
   },
@@ -1757,13 +2095,39 @@ export const publicArtifacts: PublicArtifact[] = [
     theme: "agents",
     date: "2026-05",
     summary:
-      "A user-owned personal agent exploring how intent, evidence, correction, and unfinished work can remain coherent across agents and time.",
+      "A personal health agent that reads your body and your week together. Early, with about a dozen accounts.",
     href: "/work/waldo",
     featured: true,
     publicationState: "public",
     evidenceStatus: "built",
-    image: "/images/projects/waldo/waldo-ecosystem.webp",
-    caption: "A current venture and an active research question.",
+    image: "/images/projects/waldo/frame.png",
+    caption: "What I’m building now.",
+  },
+  {
+    slug: "the-cheaper-model-wouldnt-stop-talking",
+    title: "The Cheaper Model Wouldn’t Stop Talking",
+    kind: "writing",
+    theme: "agents",
+    date: "2026-12-24",
+    summary:
+      "We moved part of our agent to a cheaper model. The bill fell, and it started interrupting people.",
+    href: "/writing/the-cheaper-model-wouldnt-stop-talking",
+    featured: true,
+    publicationState: "public",
+    evidenceStatus: "observed",
+  },
+  {
+    slug: "hiding-things-from-the-model",
+    title: "Hiding Things From the Model Didn’t Make It Safe",
+    kind: "writing",
+    theme: "agents",
+    date: "2026-12-24",
+    summary:
+      "Why we moved the limits from what our agent sees to what it does.",
+    href: "/writing/hiding-things-from-the-model",
+    featured: true,
+    publicationState: "public",
+    evidenceStatus: "observed",
   },
   {
     slug: "atlan",
@@ -2151,8 +2515,8 @@ export const aboutPageData: AboutPageData = {
   connectKicker: "05 / Contact",
   relatedArtifactsLabel: "Related public artifacts",
   now: {
-    date: "August 2026",
-    body: "I am building Waldo, studying persistent agents and long-horizon evaluation, and looking to meet thoughtful builders and researchers working on how powerful systems can remain useful, legible, and on a person's side.",
+    date: "December 2026",
+    body: "I am building Waldo as a health agent, studying how agents behave over long stretches of work, and looking to meet thoughtful builders and researchers working on how powerful systems can remain useful, legible, and on a person's side.",
   },
 };
 
@@ -2196,7 +2560,7 @@ export function getFeaturedWork(): CaseStudy[] {
 }
 
 export function getPublicCaseStudies(): CaseStudy[] {
-  return caseStudies.filter((cs) => cs.slug === "waldo");
+  return caseStudies;
 }
 
 export function getFeaturedEvidence(): EvidenceRecord[] {
@@ -2276,9 +2640,9 @@ export function getPublicReadingEntries(limit?: number): ReadingEntry[] {
 }
 
 export function getVentures(): CaseStudy[] {
-  return getPublicCaseStudies().filter(
-    (cs) => cs.category === "venture" && cs.slug === "waldo",
-  );
+  return getPublicCaseStudies()
+    .filter((cs) => cs.category === "venture")
+    .sort((a, b) => a.order - b.order);
 }
 
 export function getProjects(): CaseStudy[] {

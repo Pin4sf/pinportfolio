@@ -480,7 +480,7 @@ test("editorial route bundles exclude homepage runtime machinery", () => {
   });
   assert.match(
     homeGraph.map((artifact) => artifact.source).join("\n"),
-    /Hero\.tsx -> \.\.\/three\/HeroBackground/,
+    /Hero\.tsx -> \.\.\/three\/AsciiField/,
     "homepage runtime marker is missing; bundle-isolation scan lacks its positive control",
   );
 

@@ -1,16 +1,18 @@
 # Shivansh Fulper — Portfolio Context
 
-> Shivansh Fulper is the founder of Waldo and an AI systems researcher working on persistent agents, memory and state, long-horizon execution, monitoring, control, and evaluation, with a longer-term interest in physical AI.
+> Shivansh Fulper is the founder of Waldo, a personal health agent, and an AI systems researcher working on agent harnesses, memory and evaluation, with a longer-term interest in physical AI.
 
 ## Public route map
 
-- Home: https://shivanshfulper.com
-- Waldo: https://shivanshfulper.com/work/waldo
-- About: https://shivanshfulper.com/about
-- Research: https://shivanshfulper.com/research
-- Writing: https://shivanshfulper.com/writing
-- Reading: https://shivanshfulper.com/reading
-- Experience: https://shivanshfulper.com/experience
+- Home: https://shivansh-portfolio-one.vercel.app
+- Waldo: https://shivansh-portfolio-one.vercel.app/work/waldo
+- EcoFresh: https://shivansh-portfolio-one.vercel.app/work/ecofresh
+- About: https://shivansh-portfolio-one.vercel.app/about
+- Research: https://shivansh-portfolio-one.vercel.app/research
+- Writing: https://shivansh-portfolio-one.vercel.app/writing
+- Notes: https://shivansh-portfolio-one.vercel.app/notes
+- Reading: https://shivansh-portfolio-one.vercel.app/reading
+- Experience: https://shivansh-portfolio-one.vercel.app/experience
 
 ## Current questions
 
@@ -29,9 +31,13 @@ Systems Around Models is Shivansh's public fieldbook for sharing what he is lear
 
 ## Waldo
 
-Waldo is the current company. Its public portfolio presents a user-owned personal-agent thesis: machine execution can expand while the person retains understanding and responsibility.
+Waldo is the current company, a personal health agent. It reads a person's body next to their calendar and mail, and helps fit the week to what they have. It does not diagnose or give doses, and the team does not claim it lengthens anyone's life.
 
-Waldo and Kennel have working internal foundations, and some bounded internal behaviors have been demonstrated. Integrated external behavior, external validation, the full product thesis, and market validation remain hypotheses to earn. Broader physical-world work is a direction, not a current product claim.
+It is early: about a dozen accounts, several of them the team's own, and no revenue. Brain health is the next direction. Agents in the physical world are a longer-term one, not a current product claim.
+
+## EcoFresh
+
+Shivansh is co-founder and CTO of EcoFresh, which is building a way to turn food waste from hotels and campuses into PHA, a biodegradable plastic. He is building EcoSync, its control layer. PHA has been made in the lab and a patent application is published. It is pre-revenue, and no unit is installed yet.
 
 ## Reading boundaries
 
@@ -47,6 +53,6 @@ This portfolio remains Shivansh's canonical personal home. Systems Around Models
 
 ## Contact
 
-- Website: https://shivanshfulper.com
+- Website: https://shivansh-portfolio-one.vercel.app
 - LinkedIn: https://www.linkedin.com/in/shivanshfulper/
 - GitHub: https://github.com/Pin4sf

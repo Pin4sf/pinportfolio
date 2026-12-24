@@ -1,6 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useMemo, useCallback, useState } from "react";
+import {
+  Fragment,
+  useEffect,
+  useRef,
+  useMemo,
+  useCallback,
+  useState,
+} from "react";
 import dynamic from "next/dynamic";
 import gsap from "gsap";
 import styles from "./Hero.module.scss";
@@ -30,11 +37,7 @@ declare global {
   }
 }
 
-const HeroBackground = dynamic(() => import("../three/HeroBackground"), {
-  ssr: false,
-});
-
-const FluidBackground = dynamic(() => import("../three/FluidBackground"), {
+const AsciiField = dynamic(() => import("../three/AsciiField"), {
   ssr: false,
 });
 
@@ -107,14 +110,10 @@ export default function Hero() {
   const subtitleRef = useRef<HTMLParagraphElement>(null);
   const socialsRef = useRef<HTMLDivElement>(null);
   const glowRef = useRef<HTMLDivElement>(null);
-  const particlesRef = useRef<HTMLDivElement>(null);
   const charsRef = useRef<HTMLSpanElement[]>([]);
   const reducedMotion = useReducedMotion();
   const reducedData = useReducedData();
-  const [canvasFailed, setCanvasFailed] = useState(false);
-  const [liquidFailed, setLiquidFailed] = useState(false);
-  const [backgroundCanvas, setBackgroundCanvas] =
-    useState<HTMLCanvasElement | null>(null);
+  const [fieldFailed, setFieldFailed] = useState(false);
   const { viewportWidth, interactionCapable } = useHeroCapabilities();
   const gpuTier = useGpuTier();
 
@@ -125,33 +124,14 @@ export default function Hero() {
     interactionCapable,
     gpuTier,
   });
-  const particleCount = enableHeroEffects ? (gpuTier === "mid" ? 25 : 30) : 0;
-  const handleCanvasFailure = useCallback(() => setCanvasFailed(true), []);
-  const handleLiquidFailure = useCallback(() => setLiquidFailed(true), []);
-  const handleBackgroundCanvasReady = useCallback(
-    (canvas: HTMLCanvasElement) => setBackgroundCanvas(canvas),
-    [],
-  );
+  const handleFieldFailure = useCallback(() => setFieldFailed(true), []);
 
-  const particles = useMemo(
-    () =>
-      Array.from({ length: particleCount }, (_, i) => ({
-        id: i,
-        left: `${Math.random() * 100}%`,
-        top: `${Math.random() * 100}%`,
-        size: Math.random() * 4 + 2,
-      })),
-    [particleCount],
-  );
-
-  // Split name into individual character spans for magnetic effect
-  const nameChars = useMemo(() => {
-    const name = heroData.name;
-    const chars: { char: string; isSpace: boolean }[] = [];
-    for (const c of name) {
-      chars.push({ char: c, isSpace: c === " " });
-    }
-    return chars;
+  // Letters move one by one, but each word stays on one line.
+  const nameWords = useMemo(() => {
+    let index = 0;
+    return heroData.name
+      .split(" ")
+      .map((word) => Array.from(word, (char) => ({ char, index: index++ })));
   }, []);
 
   const setCharRef = useCallback((el: HTMLSpanElement | null, idx: number) => {
@@ -169,6 +149,9 @@ export default function Hero() {
     gsap.set(taglineRef.current, { y: 20, opacity: 0 });
     gsap.set(subtitleRef.current, { y: 12, opacity: 0 });
 
+    // Follow the clock, not the frame count, so a slow device isn't left with
+    // a half-drawn name.
+    gsap.ticker.lagSmoothing(0);
     const tl = gsap.timeline({ delay: 0.2 });
 
     tl.to(
@@ -293,102 +276,17 @@ export default function Hero() {
     return () => section.removeEventListener("mousemove", handleMouseMove);
   }, [enableHeroEffects]);
 
-  // Floating particles — pause when offscreen
-  useEffect(() => {
-    if (!enableHeroEffects) return;
-    const section = sectionRef.current;
-    const container = particlesRef.current;
-    if (!container || !section) return;
-
-    const dots = container.querySelectorAll(`.${styles.particle}`);
-
-    gsap.fromTo(
-      dots,
-      { opacity: 0, scale: 0 },
-      {
-        opacity: () => Math.random() * 0.5 + 0.25,
-        scale: 1,
-        duration: 2.5,
-        stagger: { each: 0.12, from: "center" },
-        ease: "expo.out",
-      },
-    );
-
-    const floatTweens: gsap.core.Tween[] = [];
-    Array.from(dots).forEach((dot) => {
-      floatTweens.push(
-        gsap.to(dot, {
-          y: gsap.utils.random(-60, 60),
-          x: gsap.utils.random(-30, 30),
-          duration: gsap.utils.random(3, 6),
-          delay: gsap.utils.random(0, 2),
-          yoyo: true,
-          repeat: -1,
-          ease: "sine.inOut",
-        }),
-      );
-    });
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        floatTweens.forEach((t) =>
-          entry.isIntersecting ? t.resume() : t.pause(),
-        );
-      },
-      { threshold: 0.05 },
-    );
-    observer.observe(section);
-
-    return () => {
-      observer.disconnect();
-      floatTweens.forEach((t) => t.kill());
-    };
-  }, [enableHeroEffects]);
-
   return (
     <section ref={sectionRef} id="home" className={styles.hero}>
       {/* Three.js backgrounds — disabled on mobile for GPU savings */}
-      {enableHeroEffects && !canvasFailed && (
+      {!fieldFailed && (
         <ErrorBoundary>
-          <HeroBackground
-            onCanvasReady={handleBackgroundCanvasReady}
-            onFailure={handleCanvasFailure}
+          <AsciiField
+            className={styles.field}
+            still={reducedMotion || reducedData}
+            onFailure={handleFieldFailure}
           />
         </ErrorBoundary>
-      )}
-      {enableHeroEffects &&
-        !canvasFailed &&
-        !liquidFailed &&
-        backgroundCanvas && (
-          <ErrorBoundary>
-            <FluidBackground
-              backgroundCanvas={backgroundCanvas}
-              onFailure={handleLiquidFailure}
-            />
-          </ErrorBoundary>
-        )}
-
-      {/* Floating particles */}
-      {enableHeroEffects && (
-        <div
-          ref={particlesRef}
-          className={styles.particles}
-          aria-hidden="true"
-          role="presentation"
-        >
-          {particles.map((p) => (
-            <span
-              key={p.id}
-              className={styles.particle}
-              style={{
-                left: p.left,
-                top: p.top,
-                width: p.size,
-                height: p.size,
-              }}
-            />
-          ))}
-        </div>
       )}
 
       {/* Cursor-responsive glow (hidden on low tier) */}
@@ -396,22 +294,26 @@ export default function Hero() {
         <div ref={glowRef} className={styles.glow} aria-hidden="true" />
       )}
 
-      <div className={styles.content}>
+      <div className={styles.content} data-calm-zone>
         <p className={styles.eyebrow}>{heroData.eyebrow}</p>
         <h1 ref={nameRef} className={styles.name}>
-          {nameChars.map((c, i) =>
-            c.isSpace ? (
-              <span key={i} className={styles.charSpace}>
-                &nbsp;
+          {nameWords.map((word, position) => (
+            <Fragment key={position}>
+              {position > 0 && " "}
+              <span className={styles.word}>
+                {word.map(({ char, index }) => (
+                  <span key={index} className={styles.charWrap}>
+                    <span
+                      ref={(el) => setCharRef(el, index)}
+                      className={styles.char}
+                    >
+                      {char}
+                    </span>
+                  </span>
+                ))}
               </span>
-            ) : (
-              <span key={i} className={styles.charWrap}>
-                <span ref={(el) => setCharRef(el, i)} className={styles.char}>
-                  {c.char}
-                </span>
-              </span>
-            ),
-          )}
+            </Fragment>
+          ))}
         </h1>
         <p ref={taglineRef} className={styles.tagline}>
           {heroData.tagline}
