@@ -6,8 +6,10 @@ type CanonicalStaticRoute = {
   path:
     | ""
     | "/work/waldo"
+    | "/work/ecofresh"
     | "/research"
     | "/writing"
+    | "/notes"
     | "/reading"
     | "/experience"
     | "/about";
@@ -18,8 +20,10 @@ type CanonicalStaticRoute = {
 const staticRoutes = [
   { path: "", changeFrequency: "weekly", priority: 1 },
   { path: "/work/waldo", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/work/ecofresh", changeFrequency: "monthly", priority: 0.7 },
   { path: "/research", changeFrequency: "weekly", priority: 0.8 },
   { path: "/writing", changeFrequency: "weekly", priority: 0.8 },
+  { path: "/notes", changeFrequency: "weekly", priority: 0.8 },
   { path: "/reading", changeFrequency: "monthly", priority: 0.7 },
   { path: "/experience", changeFrequency: "monthly", priority: 0.7 },
   { path: "/about", changeFrequency: "monthly", priority: 0.7 },

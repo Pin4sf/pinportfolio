@@ -96,15 +96,14 @@ const waldoCaseStudySource = caseStudiesSource.slice(
 
 test("homepage restores the personal founder introduction", () => {
   assert.match(portfolio, /agent that stays on your side/i);
-  assert.match(portfolio, /Waldo \+ Kennel/i);
+  assert.match(portfolio, /AI systems researcher · B\.Tech, IIITDM Jabalpur/);
   assert.doesNotMatch(homepageSources, /Explore the evidence/i);
   assert.doesNotMatch(hero, /heroData\.actions|actionPrimary/i);
 });
 
 test("homepage restores the original portfolio sections while keeping detailed routes", () => {
   assert.match(header, /styles\.progress/);
-  assert.match(hero, /nameChars/);
-  assert.match(hero, /styles\.particles/);
+  assert.match(hero, /nameWords/);
   for (const component of [
     "<SelectedWork />",
     "<About />",
@@ -226,9 +225,12 @@ test("homepage Waldo and contact remain compact", () => {
   const contact = read("src/app/components/sections/Contact.tsx");
   assert.match(
     nowSectionSource,
-    /status:\s*"Working internal foundations; external product and market validation remain open\."/,
+    /status:\s*"Early\. About a dozen accounts, several of them ours\."/,
   );
-  assert.match(nowSectionSource, /imageAlt: "Waldo product system"/);
+  assert.match(
+    nowSectionSource,
+    /imageAlt: "The Waldo dog on an orange background"/,
+  );
   assert.match(nowSectionSource, /label: "Explore Waldo"/);
   assert.match(nowSectionSource, /label: "Visit Waldo"/);
   assert.match(now, /nowSectionData\.title/);
@@ -245,24 +247,61 @@ test("homepage Waldo and contact remain compact", () => {
   assert.match(contact, /mailto:/);
 });
 
-test("the capable desktop hero restores the original liquid-water layer", () => {
+test("the hero sits on an ASCII field that keeps clear of the text", () => {
   const hero = read("src/app/components/sections/Hero.tsx");
-  const fluid = read("src/app/components/three/FluidBackground.tsx");
-  assert.match(hero, /HeroBackground/);
-  assert.match(hero, /FluidBackground/);
-  assert.equal((hero.match(/<HeroBackground/g) ?? []).length, 1);
-  assert.equal((hero.match(/<FluidBackground/g) ?? []).length, 1);
-  assert.match(
-    hero,
-    /const \[canvasFailed, setCanvasFailed\] = useState\(false\)/,
+  const field = read("src/app/components/three/AsciiField.tsx");
+  assert.equal((hero.match(/<AsciiField/g) ?? []).length, 1);
+  assert.match(hero, /still=\{reducedMotion \|\| reducedData\}/);
+  assert.match(hero, /data-calm-zone/);
+  assert.match(field, /\[data-calm-zone\]/);
+  assert.match(field, /aria-hidden="true"/);
+  assert.match(field, /IntersectionObserver/);
+  assert.match(field, /webglcontextlost/);
+  assert.match(field, /cancelAnimationFrame/);
+});
+
+test("the homepage tells the thesis and direction, and leaves the learnings to Notes", async () => {
+  const { directionData, howIWorkData, notesPageData, researchDirectionData } =
+    await import("../src/data/portfolio.ts");
+  assert.equal(researchDirectionData.title, "Models → Agents → World.");
+  assert.match(page, /<CuriosityThread \/>\s*<Direction \/>\s*<HowIWork \/>/);
+  assert.deepEqual(
+    directionData.horizons.map(({ title }) => title),
+    ["A health agent", "Brain health", "The physical world"],
   );
-  assert.match(hero, /onCanvasReady=\{handleBackgroundCanvasReady\}/);
-  assert.match(hero, /backgroundCanvas=\{backgroundCanvas\}/);
-  assert.match(hero, /<FluidBackground[\s\S]{0,200}onFailure=/);
-  assert.match(hero, /enableHeroEffects && !canvasFailed/);
-  assert.match(fluid, /aria-hidden="true"/);
-  assert.match(fluid, /role="presentation"/);
-  assert.match(fluid, /tabIndex=\{-1\}/);
+  assert.equal(howIWorkData.title, "Problem first.");
+  assert.equal(howIWorkData.steps.length, 3);
+  assert.equal(howIWorkData.cta.href, "/notes");
+  assert.doesNotMatch(page, /RunDots|notesPageData/);
+
+  const slugs = notesPageData.groups.flatMap(({ postSlugs }) => postSlugs);
+  assert.equal(new Set(slugs).size, slugs.length);
+  for (const slug of slugs) {
+    assert.match(
+      read(`src/content/writing/${slug}.mdx`),
+      /publicationState: "public"/,
+    );
+  }
+});
+
+test("the run figure draws the measured rates and carries its caveat", async () => {
+  const { quietRunsData } = await import("../src/data/portfolio.ts");
+  const note = read(
+    "src/content/writing/the-cheaper-model-wouldnt-stop-talking.mdx",
+  );
+  assert.deepEqual(
+    quietRunsData.samples.map(({ speakRate, accounts }) => [
+      speakRate,
+      accounts,
+    ]),
+    [
+      [16, 10],
+      [60, 3],
+    ],
+  );
+  assert.match(quietRunsData.caveat, /weren’t random/);
+  assert.match(note, /<RunDots \/>/);
+  assert.match(note, /## What I can't claim/);
 });
 
 test("the liquid renderer fails closed and avoids full-frame texture allocation", () => {
@@ -528,7 +567,7 @@ test("Waldo thesis contains the self-falsifier", () => {
   assert.match(portfolio, /interruptions per accepted outcome/i);
 });
 
-test("Waldo connects abundant capability to Kennel, durable personal continuity, and outcome truth", async () => {
+test("Waldo connects abundant capability to health, Kennel, and one lasting relationship", async () => {
   const { getPublicCaseStudies } = await import("../src/data/portfolio.ts");
   const waldo = getPublicCaseStudies().find(({ slug }) => slug === "waldo");
   assert.ok(waldo?.narrative, "Waldo should expose its public thesis");
@@ -537,16 +576,12 @@ test("Waldo connects abundant capability to Kennel, durable personal continuity,
     waldo.narrative.heroStatement,
     "Agent capability is becoming abundant. Human attention, context, and responsibility are not.",
   );
-  assert.match(waldo.narrative.heroBody, /coordination debt/i);
-  assert.match(
-    waldo.narrative.heroBody,
-    /outcomes actually achieved and accepted/i,
-  );
+  assert.match(waldo.narrative.heroBody, /starts with your health/i);
 
   const kennel = waldo.narrative.sections.find(({ id }) => id === "kennel");
-  assert.ok(kennel, "Waldo should explain its first product wedge");
-  assert.match(kennel.body.join(" "), /We start with Kennel on the Mac/i);
-  assert.match(kennel.body.join(" "), /Waldo is the layer above it/i);
+  assert.ok(kennel, "Waldo should explain what runs today");
+  assert.match(kennel.body.join(" "), /It does not diagnose or give doses/);
+  assert.match(kennel.body.join(" "), /Waldo is the layer that stays/i);
   assert.match(
     kennel.body.join(" "),
     /intent, context, permissions, memory, commitments, and responsibility/i,
@@ -569,7 +604,7 @@ test("Waldo connects abundant capability to Kennel, durable personal continuity,
 test("Waldo pins current system truth to its actual public data", () => {
   assert.match(
     waldoCaseStudySource,
-    /Kennel, a durable harness, and Waldo mobile are working internal foundations\. Their integration, external product behavior, and market validation remain open work\./,
+    /several of them ours, and it has no revenue/,
   );
   assert.match(waldoCaseStudySource, /slug: "waldo"[\s\S]*?role: "Founder"/);
   assert.match(
@@ -650,7 +685,7 @@ test("Waldo keeps rigor jargon exceptional in ordinary prose", () => {
 
 test("machine-readable surfaces share the canonical identity", () => {
   const canonicalIdentity =
-    "Shivansh Fulper is the founder of Waldo and an AI systems researcher working on persistent agents, memory and state, long-horizon execution, monitoring, control, and evaluation, with a longer-term interest in physical AI.";
+    "Shivansh Fulper is the founder of Waldo, a personal health agent, and an AI systems researcher working on agent harnesses, memory and evaluation, with a longer-term interest in physical AI.";
   const portfolio = read("src/data/portfolio.ts");
   const layout = read("src/app/layout.tsx");
 
@@ -707,4 +742,22 @@ test("every public LinkedIn surface uses the canonical profile URL", async () =>
       `${relativePath} publishes a stale LinkedIn profile`,
     );
   }
+});
+
+test("EcoFresh is back, and says what is not built yet", async () => {
+  const { getVentures, timelineData } =
+    await import("../src/data/portfolio.ts");
+  assert.deepEqual(
+    getVentures().map(({ slug }) => slug),
+    ["waldo", "ecofresh"],
+  );
+  const { narrative, role } = getVentures()[1];
+  assert.equal(role, "Co-founder & CTO");
+  assert.match(narrative.heroImageCaption, /None is installed yet/);
+  const stage = JSON.stringify(
+    narrative.sections.find(({ id }) => id === "stage"),
+  );
+  assert.match(stage, /pre-revenue/);
+  assert.match(stage, /not a granted patent/);
+  assert.ok(timelineData.some(({ slug }) => slug === "ecofresh"));
 });

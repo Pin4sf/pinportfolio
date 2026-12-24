@@ -1,0 +1,46 @@
+---
+title: "Hiding Things From the Model Didn’t Make It Safe"
+date: "2026-12-24"
+category: "research"
+format: "research-note"
+publicationState: "public"
+description: "For months I made our agent safer by showing it less. It got quieter and worse. Why we moved the limits from what it sees to what it does."
+featured: false
+evidenceStatus: "observed"
+---
+
+For months, whenever I worried about what Waldo might do, I cut what it could see. I called that safety. In November I stopped believing it.
+
+## How it looked
+
+Waldo ran as about 35 small jobs. One wrote the morning brief. One looked at the next meeting. One checked new mail. For each job our code chose when it ran, what the model could read, which tools it had and what kind of answer it could give.
+
+Every one of those limits made sense alone. Together they made an agent that stayed silent when it should have spoken and couldn't join two things it already knew.
+
+## What the logs said
+
+We counted one night, 27 to 28 November, across six people. Waldo woke up 243 times. In 224 of those, our own code ended the run before the model was asked anything. There were 124 signals about new mail, and not one of them led to Waldo looking at the mail.
+
+In an earlier test we had asked it, "Is it bad that I only sleep 5 hours most nights?" The question never reached the model. A filter meant to protect health data had blocked it.
+
+Then we read the code for every place that hid, cut or capped what the model could read, beyond what security needed. We found 52 more.
+
+The model was rarely the problem. What we let it see was.
+
+## What we changed
+
+**One loop.** Every run starts the same way, whether you wrote to Waldo or it woke itself. It gets what's new, what's ahead, what it already told you today, and a list of what else it can look up.
+
+**It sees what you've allowed it to see.** Our code no longer guesses which parts matter.
+
+**The limits moved to actions.** Small things in your own day, Waldo does and tells you. If it would reach another person, spend money or delete something for good, it waits for your yes. It never gives a dose for a medicine, and passwords and keys never reach the model at all.
+
+I ask one question about any limit now. Does it stop a harm, or does it stop the model from knowing something?
+
+## What I'm still unsure about
+
+**It costs more.** The average prompt went from about 28,000 tokens to 54,000, and the cost of each call went up with it.
+
+**It can be talked into things.** An agent that reads strangers' mail can be steered by a stranger. That's why anything that reaches other people after it has read outside text needs a yes. I don't think that is a complete answer.
+
+**I can't show you a clean before and after.** We changed many things at once while people were using it. I believe it's better. I haven't proved it, and the test that would is still ahead of us.

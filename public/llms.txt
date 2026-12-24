@@ -8,32 +8,34 @@ Shivansh started with multilingual data and model systems through Project EKA, t
 
 ## Selected evidence
 
-- Waldo and Kennel: working internal foundations for a user-owned personal agent. Current evidence is foundation-level, not market validation.
+- Waldo: a personal health agent that reads a person's body next to their calendar and mail and helps fit the week to what they have. It is early: about a dozen accounts, several of them the team's own, and no revenue. Kennel, an open-source Mac app for coding agents, came out of an earlier version.
+- EcoFresh: co-founder and CTO. Building a way to turn food waste into biodegradable plastic. Lab stage and pre-revenue.
 - Atlan: helped build and operate more than 30 production agent instances across context, tools, authentication, integrations, deployment, and reliability.
 - Project EKA: built Eka Curator and worked on COOM within the broader IndiaAI Mission-backed program. Project scale is attributed to Project EKA, not to Shivansh's individual contribution.
 - Agent harness research: studied more than 40 public harnesses and organized recurring architectural patterns. This was comparative research, not 40 production harnesses personally operated.
 - Physical systems: Smart Manufacturing education and co-inventorship on published patent applications shaped a longer-term interest in physical AI.
 
-## Research position
+## What he believes
 
-Machine execution is scaling faster than human understanding and responsibility. Waldo tests whether one user-owned relationship can preserve intent, evidence, correction, authority, and unresolved responsibility across changing agents and time.
+Optimize the human, not the metrics. AI is making it cheap to start almost anything, while a person's attention, energy and time stay the same. AI becomes truly personal when it understands a person's body and how they think as well as their files, and when the choice stays with that person.
 
-The falsifier is explicit: Waldo should reduce sessions or raw artifacts opened per accepted outcome and interruptions per accepted outcome. External retention, revenue, willingness to pay, and product-market validation are not yet established.
+Now: a health agent. Next: brain health. Further out: agents in the physical world.
 
 ## Read
 
 - [Systems Around Models](https://systems-around-models.vercel.app/) — two practical guides, a forty-chapter working course map, and a comparison of real agent architectures.
-- [When an Agent Says Done, What Is Actually True?](https://shivanshfulper.com/writing/agent-done-outcome-truth)
-- [Memory Is Not Storage](https://shivanshfulper.com/writing/memory-is-not-storage)
-- [The Harness Is Part of the Agent](https://shivanshfulper.com/writing/harness-is-part-of-the-agent)
-- [Waldo case study](https://shivanshfulper.com/work/waldo)
-- [Writing archive](https://shivanshfulper.com/writing)
+- [When an Agent Says Done, What Is Actually True?](https://shivansh-portfolio-one.vercel.app/writing/agent-done-outcome-truth)
+- [Memory Is Not Storage](https://shivansh-portfolio-one.vercel.app/writing/memory-is-not-storage)
+- [The Harness Is Part of the Agent](https://shivansh-portfolio-one.vercel.app/writing/harness-is-part-of-the-agent)
+- [Notes: building Waldo, health and AI systems](https://shivansh-portfolio-one.vercel.app/notes)
+- [Waldo case study](https://shivansh-portfolio-one.vercel.app/work/waldo)
+- [Writing archive](https://shivansh-portfolio-one.vercel.app/writing)
 
 The portfolio is Shivansh's canonical personal home. Systems Around Models is the canonical home for the fieldbook itself.
 
 ## Links
 
-- Website: https://shivanshfulper.com
+- Website: https://shivansh-portfolio-one.vercel.app
 - LinkedIn: https://www.linkedin.com/in/shivanshfulper/
 - GitHub: https://github.com/Pin4sf
 - X: https://x.com/shivanshfulper

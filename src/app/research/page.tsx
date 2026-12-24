@@ -60,6 +60,9 @@ export default function ResearchPage() {
           ))}
         </nav>
 
+        <Link className={styles.readingLink} href="/notes">
+          Read my working notes →
+        </Link>
         <Link className={styles.readingLink} href="/reading">
           Read what shapes the work →
         </Link>

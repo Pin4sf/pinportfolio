@@ -1,0 +1,126 @@
+.section {
+  padding: var(--section-py) var(--section-px);
+  scroll-margin-top: 5rem;
+}
+
+.raised {
+  background: var(--bg-secondary);
+  border-block: 1px solid var(--border-subtle);
+}
+
+.inner {
+  max-width: 88rem;
+  margin-inline: auto;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(18rem, 0.72fr);
+  gap: clamp(3rem, 9vw, 9rem);
+  align-items: end;
+
+  h2 {
+    margin: 1rem 0 0;
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 6vw, 6rem);
+    font-weight: 400;
+    line-height: 0.95;
+    letter-spacing: -0.045em;
+    color: var(--text-heading);
+    text-wrap: balance;
+  }
+
+  @media (max-width: 760px) {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+.prose p {
+  margin: 0;
+  font-size: clamp(1.05rem, 1.45vw, 1.2rem);
+  line-height: 1.75;
+  color: var(--text-secondary);
+  text-wrap: pretty;
+
+  & + p {
+    margin-top: 1.25rem;
+  }
+
+  a {
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-decoration-color: var(--text-tertiary);
+    text-underline-offset: 0.2em;
+
+    &:hover {
+      color: var(--accent);
+    }
+  }
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(2rem, 4vw, 4rem);
+  margin: clamp(3rem, 6vw, 5rem) 0 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  h3 {
+    margin: 0.75rem 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 2.4vw, 2.2rem);
+    font-weight: 400;
+    line-height: 1.1;
+    color: var(--text-heading);
+  }
+
+  p {
+    margin: 0;
+    max-width: 34rem;
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--text-secondary);
+    text-wrap: pretty;
+  }
+
+  @media (max-width: 760px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.when {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+}
+
+.cta {
+  display: inline-flex;
+  width: fit-content;
+  min-height: 44px;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 1.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  color: var(--text-primary);
+  text-decoration: none;
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+
+  &:hover,
+  &:focus-visible {
+    color: var(--accent);
+    transform: translateX(3px);
+  }
+}
